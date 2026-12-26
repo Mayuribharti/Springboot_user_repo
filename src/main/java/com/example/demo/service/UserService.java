@@ -29,4 +29,8 @@ public class UserService {
     public void deleteById(Long userId) {
          userRepo.deleteById(userId);
     }
+
+    public void updateById( User user,Long user_id ) {
+        userRepo.save(user);
+    }
 }

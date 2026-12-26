@@ -36,10 +36,14 @@ public class UserController {
         return userService.getUserById(user_id);
     }
 
-    @DeleteMapping("/DeleteById{user_id}")
+    @DeleteMapping("/DeleteById/{user_id}")
     public void deleteById(@PathVariable Long user_id){
         userService.deleteById(user_id);
     }
 
+    @PutMapping("/updateUserId/{user_id}")
+    public void updateByUerId(@RequestBody User user,@PathVariable Long user_id){
+        userService.updateById(user, user_id);
+    }
 
 }
