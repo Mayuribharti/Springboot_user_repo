@@ -2,8 +2,15 @@ package com.example.demo.pojo;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQuery;
+import jakarta.persistence.Table;
 
 @Entity
+@Table(name = "user")
+@NamedQuery(
+        name="User.findByName",
+        query="select u from User u where u.first_name=:first_name"
+)
 public class User {
 
     @Id

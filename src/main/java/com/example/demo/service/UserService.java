@@ -33,4 +33,8 @@ public class UserService {
     public void updateById( User user,Long user_id ) {
         userRepo.save(user);
     }
+
+    public Optional<User> getUserByFirst_name(String first_name) {
+      return  userRepo.findByName(first_name);
+    }
 }

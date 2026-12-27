@@ -46,4 +46,8 @@ public class UserController {
         userService.updateById(user, user_id);
     }
 
+    @GetMapping("/getUserByFirst_name/{first_name}")
+    public Optional<User> getUsername(@PathVariable String first_name){
+        return userService.getUserByFirst_name(first_name);
+    }
 }
